@@ -1,0 +1,3 @@
+Nguyên nhân gốc rễ là do có sự sai lệch về định dạng dữ liệu giữa Web Service và Client:
+Về phía Web Service: Câu lệnh return products.toString() chỉ gọi phương thức toString() mặc định của Java. Vì lớp Product chưa ghi đè phương thức này, kết quả trả về sẽ bị biến thành một chuỗi ký tự thô đại diện cho các ô nhớ (dạng [ClassName@hashcode, ...]) chứ không tạo ra định dạng JSON hợp lệ.
+Về phía Client: Các ứng dụng client cấu hình trình phân tích cú pháp để đọc dữ liệu JSON chuẩn. Khi nhận được một chuỗi văn bản không có cấu trúc, các thư viện parse JSON sẽ lập tức báo lỗi.
